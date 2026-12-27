@@ -20,10 +20,13 @@ kconf kxkbrc Layout ResetOldOptions true
 kconf kxkbrc Layout Options ctrl:swapcaps
 dbus-send --session --type=signal /Layouts org.kde.keyboard.reloadConfig
 
-# Default terminal, and Neovim for text files.
+# Default terminal and browser, and Neovim for text files.
 kconf kdeglobals General TerminalApplication ghostty
 kconf kdeglobals General TerminalService com.mitchellh.ghostty.desktop
+kconf kdeglobals General BrowserApplication org.ladybird.Ladybird.desktop
 # xdg-mime needs qtpaths, which Qt 6 keeps out of PATH.
+PATH="/usr/lib/qt6/bin:$PATH" xdg-mime default org.ladybird.Ladybird.desktop \
+    x-scheme-handler/http x-scheme-handler/https text/html application/xhtml+xml
 PATH="/usr/lib/qt6/bin:$PATH" xdg-mime default org.neovim.nvim.desktop \
     text/plain text/markdown text/x-cmake application/json application/x-yaml
 
