@@ -14,6 +14,7 @@ useradd --create-home tester
 cp -R /repo /home/tester/dotfiles
 chown -R tester: /home/tester/dotfiles
 cd /home/tester/dotfiles
+# shellcheck disable=SC2016 # expanded by the inner bash
 list() { as_user bash -c 'source lib/common.sh; read_list "$1"' _ "$1"; }
 
 pacman -Syu --noconfirm --needed curl fish git jq neovim stow >/dev/null
