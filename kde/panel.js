@@ -4,6 +4,7 @@ var pinned = [
     "com.mitchellh.ghostty",
     "grok-bot",
     "org.mozilla.Thunderbird",
+    "org.ladybird.Ladybird",
     "firefox"
 ];
 
