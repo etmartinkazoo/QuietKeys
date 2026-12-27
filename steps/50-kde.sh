@@ -47,5 +47,12 @@ for ((n = count; n < 5; n++)); do
     busctl --user call "${desktops[@]}" createDesktop us "$n" "Desktop $((n + 1))"
 done
 
-busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell \
-    evaluateScript s "$(cat "$ROOT/kde/panel.js")" >/dev/null
+plasma_script() {
+    busctl --user call org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell evaluateScript s "$1" >/dev/null
+}
+# Plasma shows an edited start menu icon only after dropping its cached icons and
+# showing another one.
+dbus-send --session --type=signal /KIconLoader org.kde.KIconLoader.iconChanged int32:0
+plasma_script "$(sed 's/"quietkeys"/"start-here-kde"/' "$ROOT/kde/panel.js")"
+sleep 1
+plasma_script "$(cat "$ROOT/kde/panel.js")"
