@@ -8,6 +8,12 @@ var pinned = [
 ];
 
 panels().forEach(function (panel) {
+    panel.widgets("org.kde.plasma.kickoff").forEach(function (menu) {
+        menu.currentConfigGroup = ["General"];
+        menu.writeConfig("icon", "quietkeys"); // in dotfiles/icons
+        menu.reloadConfig();
+    });
+
     var tasks = panel.widgets("org.kde.plasma.icontasks");
     if (tasks.length === 0) {
         return;

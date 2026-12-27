@@ -1,5 +1,7 @@
 # QuietKeys
 
+![QuietKeys](docs/img/banner.webp)
+
 **Quiet**, because the desktop stays out of the way: few apps, little animation, no nagging websites.\
 **Keys**, because you get around from the home row: H, J, K and L work in windows, terminal and editor.
 
@@ -75,7 +77,7 @@ Run as your own user, from a Plasma session:
 | `cloudflare` | Logs in to each account and ties it to its project directory, where missing | `~/.config/quietkeys/cloudflare-accounts` |
 | `dictation` | Installs Hex and its speech model, indicator at the bottom | `steps/44-dictation.sh` |
 | `look` | OpenMono Nerd font for Ghostty, Papirus icons | `steps/45-look.sh` |
-| `kde` | Desktops, taskbar, Ctrl/Caps swap, default terminal, no bouncing launch icon or desktop slide, titlebars with only a close button, shortcuts | `kde/shortcuts.conf`, `kde/panel.js` |
+| `kde` | Desktops, taskbar, start menu icon, Ctrl/Caps swap, default terminal, no bouncing launch icon or desktop slide, titlebars with only a close button, shortcuts | `kde/shortcuts.conf`, `kde/panel.js` |
 | `backup` | Daily encrypted backup of `$HOME` with restic; asks where to | `dotfiles/backup/.config/restic/exclude.txt` |
 
 `./setup.sh doctor` reports what needs attention and changes nothing.
