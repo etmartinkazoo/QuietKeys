@@ -13,8 +13,8 @@ than running all of it: it is built around my laptop, accounts and habits.
 
 ![Two tiled terminals: Neovim with the shortcuts, and the list of steps](docs/img/tiled.webp)
 
-There are more screenshots in the documentation site, `docs/index.html`.
-Browsers from Flatpak cannot load its pictures from disk, except Ladybird after the
+There are more screenshots on the [documentation site](https://etmartinkazoo.github.io/QuietKeys/).
+Its source is `docs/index.html`; browsers from Flatpak cannot load its pictures from disk, except Ladybird after the
 `ladybird` step.
 
 ## Before you copy it
