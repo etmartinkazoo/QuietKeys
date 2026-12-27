@@ -1,0 +1,69 @@
+# Packages removed with pacman. Ones that are not installed are skipped.
+khelpcenter
+plasma-welcome
+krfb                  # desktop sharing
+kdeconnect            # phone link
+kdebugsettings
+kcharselect
+# Replaced by Ghostty
+kwi
+konsole               # also Dolphin's built-in terminal panel
+alacritty
+# Replaced by Neovim
+micro
+cachyos-micro-settings
+vim
+# Replaced by fish. Takes zsh and its plugins along.
+cachyos-zsh-config
+# Themes and fonts this setup does not use
+cachyos-emerald-kde-theme-git
+cachyos-nord-kde-theme-git
+char-white            # icons of those two themes
+ttf-meslo-nerd
+# CachyOS welcome app and graphical installer
+cachyos-hello
+cachyos-packageinstaller
+# 32-bit graphics, for Steam and Wine. Delete these lines before installing either.
+lib32-mesa
+lib32-vulkan-intel
+lib32-opencl-mesa
+# Only for building extra kernel modules (DKMS), which the Framework 13 Pro does
+# not need. The kernels stay. Delete these lines before installing a DKMS package.
+linux-cachyos-headers
+linux-cachyos-lts-headers
+# Networking this setup does not use. Keep networkmanager-openvpn for OpenVPN
+# files, and nfs-utils for a NAS over NFS.
+iwd                   # NetworkManager uses wpa_supplicant
+usb_modeswitch        # USB mobile modems
+xl2tpd
+networkmanager-openvpn
+dnsmasq
+nfs-utils
+nss-mdns              # .local names; see steps/25-network.sh
+# Tools for other filesystems, RAID and dual boot
+jfsutils
+nilfs-utils
+f2fs-tools
+dmraid
+fsarchiver
+os-prober
+partitionmanager
+# Covered by something else
+glances               # btop
+reflector             # cachyos-rate-mirrors
+pavucontrol           # Plasma's volume controls
+plasma-firewall       # steps/25-network.sh
+kate                  # Neovim
+meld                  # nvim -d
+awesome-terminal-fonts
+# Python tools nothing here uses. Python itself stays: Flatpak and ufw need it.
+python-pip
+python-dbus
+# Old hardware and command-line mail
+bluez-hid2hci
+lsscsi
+sg3_utils
+hdparm
+s-nail
+# Chinese, Japanese and Korean text shows as boxes without this
+noto-fonts-cjk

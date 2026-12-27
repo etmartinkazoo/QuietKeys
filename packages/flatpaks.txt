@@ -1,0 +1,7 @@
+# app-id [url [sha256]]
+# Without a URL from Flathub, else from a .flatpakref or a pinned .flatpak.
+# Pinned ones do not update themselves: change the URL and checksum here.
+com.slack.Slack
+us.zoom.Zoom
+org.ladybird.Ladybird https://flatpak.ladybird.org/ladybird.flatpakref
+rocks.zapfast.ZapFast https://github.com/crmne/zapfast/releases/download/v0.22.2/zapfast-v0.22.2-x86_64.flatpak 14f89673b276a80bbb10a5fbc04202b2f0c05a6c3368e415fdfbec4a9546d597

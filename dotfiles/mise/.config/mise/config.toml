@@ -1,0 +1,7 @@
+# A project's own mise.toml overrides these. Update with: mise upgrade
+[tools]
+node = "latest"
+go = "latest"
+ruby = "latest"
+"go:golang.org/x/tools/gopls" = "latest"
+"gem:ruby-lsp" = "latest"

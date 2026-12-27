@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Dev Terminal
+Comment=herdr, with sessions that keep running
+Exec=sh -c "exec ghostty -e ~/.local/bin/dev-term"
+Icon=utilities-terminal
+Categories=System;TerminalEmulator;

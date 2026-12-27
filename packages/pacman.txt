@@ -1,0 +1,50 @@
+# Installed with pacman from the CachyOS and Arch repos. Prefer this list; only
+# apps missing from the repos go in flatpaks.txt.
+# Apps
+firefox
+ghostty               # terminal
+gwenview              # images
+kcalc
+okular                # PDFs
+thunderbird
+papirus-icon-theme    # set by steps/45-look.sh
+# Used by this setup
+flatpak
+fuse2                 # runs the AppImages
+stow                  # links the dotfiles
+jq                    # for this setup and the Hex installer
+openssl               # same
+pacman-contrib        # paccache, turned on by steps/05-packages.sh
+# Editor and shell
+neovim
+wl-clipboard          # clipboard for nvim and Hex
+fzf
+ripgrep
+fd                    # find files
+zoxide                # z: jump to folders
+tree-sitter-cli       # builds nvim's syntax parsers
+# Git
+git
+github-cli            # gh
+git-delta             # shows git's diffs
+lazygit
+# Build tools. Node, Go and Ruby come from mise; see dotfiles/mise.
+base-devel            # gcc, make and friends
+libyaml               # for gems with C extensions
+shellcheck
+# Containers, for databases and the like
+podman
+podman-compose
+aardvark-dns          # lets containers find each other by name
+# Admin
+tailscale             # set up by steps/25-network.sh
+ufw                   # same
+restic                # for steps/55-backup.sh
+lsof                  # what has a file or port open
+strace
+mtr                   # traceroute and ping
+nmap
+ncdu                  # what fills the disk
+# Network and archives
+curl
+unzip

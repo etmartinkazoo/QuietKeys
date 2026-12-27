@@ -1,0 +1,16 @@
+{
+  "firstRunComplete": true,
+  "searchEngine": { "engine": "DuckDuckGo", "suggestions": false },
+  "globalPrivacyControl": true,
+  "notifications": { "policy": "block" },
+  "crashReportSending": "never",
+  "contentBlockers": {
+    "enabled": true,
+    "builtInLists": { "easyList": true, "easyPrivacy": true }
+  },
+  "backgroundNetworking": {
+    "features": { "contentBlockerSubscriptionUpdates": true }
+  },
+  "appearance": { "showBookmarksBar": "never" },
+  "configVariables": { "ui.toolbar.show_feedback_button": false }
+}

@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Attach to herdr's session, which keeps running when windows close.
+
+# Plasma's own PATH lacks this folder, and herdr needs it to find herdr-nav.
+export PATH="$HOME/.local/bin:$PATH"
+
+cd "$HOME" || exit
+if [[ -x "$HOME/.local/bin/herdr" ]]; then
+    exec "$HOME/.local/bin/herdr"
+fi
+echo "herdr is not installed; run ./setup.sh dev. Starting a plain shell."
+exec fish

@@ -1,0 +1,37 @@
+# Everything not set here is herdr's default; `herdr --default-config` lists it.
+onboarding = false
+
+[ui]
+prompt_new_tab_name = false
+
+[keys]
+prefix = "ctrl+space"
+split_vertical = "prefix+|"
+split_horizontal = "prefix+minus"
+
+# Ctrl+hjkl moves between panes and nvim splits alike; see herdr-nav.
+[[keys.command]]
+key = "ctrl+h"
+type = "shell"
+command = "herdr-nav left h"
+
+[[keys.command]]
+key = "ctrl+j"
+type = "shell"
+command = "herdr-nav down j"
+
+[[keys.command]]
+key = "ctrl+k"
+type = "shell"
+command = "herdr-nav up k"
+
+[[keys.command]]
+key = "ctrl+l"
+type = "shell"
+command = "herdr-nav right l"
+
+# Clear the screen even when there is a pane to the right.
+[[keys.command]]
+key = "prefix+ctrl+l"
+type = "shell"
+command = "herdr pane send-keys $HERDR_ACTIVE_PANE_ID ctrl+l"

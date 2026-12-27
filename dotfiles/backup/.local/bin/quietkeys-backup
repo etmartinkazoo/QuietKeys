@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Back up $HOME with restic. Any restic command works too: quietkeys-backup snapshots
+set -euo pipefail
+config="$HOME/.config/restic"
+state="${XDG_STATE_HOME:-$HOME/.local/state}/quietkeys"
+set -a
+# shellcheck source=/dev/null
+source "$config/env"
+set +a
+export RESTIC_PASSWORD_FILE="$config/password"
+
+(($# == 0)) || exec restic "$@"
+
+failed() { notify-send --urgency=critical "Backup failed" "See: journalctl --user -u quietkeys-backup" || true; }
+trap failed ERR
+
+# An external drive that is not connected is no error; doctor reports old backups.
+if [[ "$RESTIC_REPOSITORY" == /* && ! -d "$RESTIC_REPOSITORY" ]]; then
+    echo "$RESTIC_REPOSITORY is not connected: skipped"
+    exit
+fi
+
+# Exit code 3: the backup was made, but some files could not be read.
+code=0
+restic backup --one-file-system --exclude-caches --exclude-file="$config/exclude.txt" "$HOME" || code=$?
+if ((code != 0 && code != 3)); then
+    failed
+    exit "$code"
+fi
+restic forget --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune
+mkdir -p "$state"
+touch "$state/last-backup"

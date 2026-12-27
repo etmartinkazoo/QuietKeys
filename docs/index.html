@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>QuietKeys desktop setup</title>
+<meta name="claude:search" content="Documentation site for QuietKeys, a CachyOS and KDE Plasma desktop setup kept as dotfiles and shell scripts. Browse screenshots, look up keyboard shortcuts with a filter, and read what each setup step does and what to watch out for. Left sidebar navigation on a violet and orange theme.">
+<meta name="description" content="A keyboard-driven CachyOS and KDE Plasma setup, shared as an example.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17112a);--ink:light-dark(#21183a,#efeaf9);--soft:light-dark(#5b5175,#b9aed3);--line:light-dark(#ddd5ec,#3a2f59);--tint:light-dark(#f3eefb,#221a3b);--link:light-dark(#5136ab,#b7a5ff);--side:#2a1e4d;--hot:#f08a35;--mono:"OpenMono Nerd","JetBrains Mono",ui-monospace,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;display:grid;grid-template-columns:248px minmax(0,1fr)}
+a{color:var(--link)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+aside{background:var(--side);color:#fff;position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 16px}
+aside>a{display:block;flex:none;color:#fff;text-decoration:none;font-size:24px;font-weight:700;padding:0 12px 18px}
+nav a{display:block;color:#d3c8ef;text-decoration:none;padding:7px 12px;border-radius:7px}
+nav a:hover{background:#3b2c67;color:#fff}
+nav a[aria-current]{background:var(--hot);color:#1f1438;font-weight:600}
+nav b{display:block;font-size:14px;font-weight:500;color:#a695d3;padding:18px 12px 4px}
+section{padding:clamp(32px,4vw,60px) clamp(16px,5vw,72px);border-top:1px solid var(--line)}
+section>*{max-width:1080px}
+.hero{border:0;color:#fff;background:#3a2a6b url(img/wallpaper.webp) 60% 100%/cover;padding-bottom:0;overflow:hidden}
+.hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0 0 14px;max-width:17em;text-wrap:balance}
+.hero p{font-size:18px;max-width:54em;margin:0 0 30px}
+.hero h1,.hero p{text-shadow:0 1px 14px #22164499}
+.hero button{margin-bottom:-6%}
+h2{font-size:clamp(26px,3vw,34px);line-height:1.12;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:32px 0 8px}
+p,ul{max-width:42em}p{margin:0 0 14px}
+code,kbd{font-family:var(--mono);font-size:.88em}
+code{background:var(--tint);padding:.12em .35em;border-radius:4px;overflow-wrap:anywhere}
+kbd{border:1px solid var(--line);border-bottom-width:3px;border-radius:5px;padding:.1em .45em;background:var(--tint);white-space:nowrap}
+.code{position:relative;margin:0 0 18px}
+pre{margin:0;background:#1d1535;color:#eee7ff;padding:18px 84px 18px 20px;border-radius:9px;overflow-x:auto;line-height:1.55}
+pre code{background:none;padding:0;overflow-wrap:normal}
+.code button{position:absolute;top:8px;right:8px;min-height:36px;padding:0 13px;border:0;border-radius:6px;background:#43326f;color:#fff;font:500 14px Figtree,system-ui,sans-serif;cursor:pointer}
+.shot{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;font:inherit;color:inherit;text-align:left}
+img{display:block;max-width:100%;height:auto}
+.shot img{width:100%;border-radius:10px;box-shadow:0 12px 36px #160b3352}
+figure{margin:24px 0 0}figcaption{color:var(--soft);font-size:15px;margin-top:10px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px}
+th,td{text-align:left;vertical-align:top;padding:10px 18px 10px 0;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--soft);font-size:15px}
+td:first-child{white-space:nowrap}
+.keys td:first-child{width:17em;white-space:normal}
+.warn{background:var(--hot);color:#241339;border:0}
+.warn code{background:#fff5;color:inherit}.warn th{color:inherit}.warn th,.warn td{border-color:#24133940}
+input{font:16px Figtree,system-ui,sans-serif;width:100%;max-width:360px;height:44px;padding:0 14px;border:1px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
+dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}
+dialog::backdrop{background:#120a24ee}
+dialog img{max-width:96vw;max-height:96vh;cursor:zoom-out;border-radius:8px}
+@media(max-width:860px){body{display:block}html{scroll-padding-top:76px}
+aside{height:auto;z-index:2;display:flex;align-items:center;padding:8px 16px;gap:8px}aside>a{padding:0 8px 0 0;font-size:20px}
+nav{display:flex;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:10px 12px}nav b{display:none}
+.two{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td,.stack td:first-child{display:block;border:0;padding:2px 0;width:auto;white-space:normal}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<aside>
+<a href="#overview">QuietKeys</a>
+<nav aria-label="Sections">
+<a href="#overview">Overview</a><a href="#before">Before you copy it</a><a href="#install">Running it</a><a href="#steps">Steps</a>
+<b>The setup</b>
+<a href="#desktop">Desktop</a><a href="#keys">Keyboard</a><a href="#terminal">Terminal</a><a href="#neovim">Neovim</a><a href="#git">Git</a><a href="#browsers">Browsers</a><a href="#dictation">Dictation</a>
+<b>Care</b>
+<a href="#network">Network</a><a href="#backups">Backups</a><a href="#tested">Tested</a><a href="#undo">Undo</a>
+</nav>
+</aside>
+<main>
+
+<section class="hero" id="overview">
+<h1>A CachyOS desktop you can drive from the keyboard</h1>
+<p><b>Quiet</b>, because the desktop stays out of the way: few apps, little animation, no nagging websites.<br>
+<b>Keys</b>, because you get around from the home row: H, J, K and L work in windows, terminal and editor.</p>
+<button class="shot"><img src="img/tiled.webp" width="1920" height="1200" alt="Two terminal windows side by side: the shortcut list open in Neovim, and the setup steps listed in fish"></button>
+</section>
+
+<section class="warn" id="before">
+<h2>Read a step before you run it</h2>
+<p>This is one person's setup, shared as an example. It is built around one laptop, one set of accounts and one person's habits. Take the parts you like, and run steps one at a time. These can surprise you:</p>
+<table class="stack">
+<thead><tr><th>Step</th><th>Watch out for</th></tr></thead><tbody>
+<tr><td><code>debloat</code></td><td>Removes 32-bit graphics (Steam, Wine), kernel headers (NVIDIA and other DKMS drivers), <code>iwd</code>, tools for other filesystems, and the Chinese, Japanese and Korean fonts</td></tr>
+<tr><td><code>network</code></td><td>Replaces your firewall rules, blocks incoming connections (such as SSH) except over Tailscale, and stops finding printers on the local network</td></tr>
+<tr><td><code>kde</code></td><td>Swaps Ctrl and Caps Lock, and replaces many of Plasma's shortcuts</td></tr>
+<tr><td><code>git</code></td><td>Makes GitHub logins go through <code>gh</code></td></tr>
+<tr><td><code>dev</code>, <code>dictation</code></td><td>Run the installers of mise, herdr and Hex straight from their websites</td></tr>
+<tr><td><code>dotfiles</code></td><td>Adds <code>claude-*-yolo</code> commands, which let Claude Code act without asking. Remove them from <code>claude.fish</code> if you do not want that</td></tr>
+</tbody></table>
+</section>
+
+<section id="install">
+<h2>Running it</h2>
+<p>Run it from the repo folder as your own user, inside a Plasma session. It asks for <code>sudo</code> when needed.</p>
+<div class="code"><pre><code>./setup.sh --list        # show the steps
+./setup.sh dotfiles kde  # run just these
+./setup.sh               # every step, in order
+./setup.sh doctor        # report problems, change nothing</code></pre></div>
+<p>Steps can be run again, and pacman asks before it changes anything. Good places to start borrowing are <code>packages/pacman.txt</code>, <code>dotfiles/</code> and <code>kde/shortcuts.conf</code>.</p>
+</section>
+
+<section id="steps">
+<h2>What each step does</h2>
+<table class="stack">
+<thead><tr><th>Step</th><th>Does</th><th>Edit</th></tr></thead><tbody>
+<tr><td><code>accounts</code></td><td>Finds your Claude and Cloudflare accounts, or asks once if there are none yet</td><td><code>~/.config/quietkeys/</code></td></tr>
+<tr><td><code>packages</code></td><td>Updates the system, installs apps and tools, trims pacman's cache weekly</td><td><code>packages/pacman.txt</code></td></tr>
+<tr><td><code>flatpaks</code></td><td>Installs and updates apps that pacman does not have</td><td><code>packages/flatpaks.txt</code></td></tr>
+<tr><td><code>appimages</code></td><td>Installs Grok Bot, which updates itself</td><td><code>packages/appimages.txt</code></td></tr>
+<tr><td><code>firefox</code></td><td>Private, minimal Firefox with uBlock Origin and Bitwarden</td><td><code>firefox/policies.json</code></td></tr>
+<tr><td><code>ladybird</code></td><td>The same for Ladybird, as far as it goes</td><td><code>ladybird/settings.json</code></td></tr>
+<tr><td><code>debloat</code></td><td>Removes unwanted packages</td><td><code>packages/pacman-remove.txt</code></td></tr>
+<tr><td><code>network</code></td><td>Tailscale, and a firewall that lets nothing else in</td><td><code>steps/25-network.sh</code></td></tr>
+<tr><td><code>dotfiles</code></td><td>Links the config files into your home folder with stow</td><td><code>dotfiles/</code></td></tr>
+<tr><td><code>git</code></td><td>Sets your git name and email, and logs in to GitHub</td><td><code>dotfiles/git/</code></td></tr>
+<tr><td><code>dev</code></td><td>Node, Go and Ruby through mise, language servers, <code>cf</code>, Claude Code and herdr</td><td><code>dotfiles/mise/</code></td></tr>
+<tr><td><code>cloudflare</code></td><td>Ties each Cloudflare account to its project folder</td><td><code>~/.config/quietkeys/</code></td></tr>
+<tr><td><code>dictation</code></td><td>Installs Hex and its speech model</td><td><code>steps/44-dictation.sh</code></td></tr>
+<tr><td><code>look</code></td><td>OpenMono Nerd font and Papirus icons</td><td><code>steps/45-look.sh</code></td></tr>
+<tr><td><code>kde</code></td><td>Desktops, taskbar, windows and shortcuts</td><td><code>kde/</code></td></tr>
+<tr><td><code>backup</code></td><td>Daily encrypted backup with restic</td><td><code>dotfiles/backup/</code></td></tr>
+<tr><td><code>tpm</code></td><td>Unlocks the encrypted disk with the TPM. Runs only when named</td><td><code>steps/60-tpm.sh</code></td></tr>
+</tbody></table>
+</section>
+
+<section id="desktop">
+<h2>Plasma, with less in the way</h2>
+<p>Five desktops, four pinned apps, and titlebars with only a close button. Launch icons do not bounce and desktops switch without sliding.</p>
+<figure><button class="shot"><img src="img/overview.webp" width="1920" height="1200" alt="Plasma's overview, with five desktops along the top and two windows below"></button><figcaption><kbd>Super+O</kbd> shows every window and desktop.</figcaption></figure>
+<figure><button class="shot"><img src="img/krunner.webp" width="1920" height="1200" alt="KRunner open at the top of the desktop with Firefox as the first result"></button><figcaption><kbd>Super+Space</kbd> opens KRunner, to start apps and search.</figcaption></figure>
+</section>
+
+<section id="keys">
+<h2>Keyboard</h2>
+<p>H, J, K and L stand for left, down, up and right. Super is the Windows key. Ctrl and Caps Lock are swapped, so Ctrl sits on the home row.</p>
+<input id="key-filter" type="search" placeholder="Filter, such as desktop or tile" aria-label="Filter shortcuts">
+<p id="key-none" hidden>No shortcut matches that.</p>
+<table class="stack keys">
+<thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd>Super+Return</kbd></td><td>Terminal</td></tr>
+<tr><td><kbd>Super+Shift+Return</kbd></td><td>Browser</td></tr>
+<tr><td><kbd>Super+Shift+E</kbd></td><td>Email</td></tr>
+<tr><td><kbd>Super+Shift+F</kbd></td><td>Files</td></tr>
+<tr><td><kbd>Super+Space</kbd></td><td>KRunner: start apps and search</td></tr>
+<tr><td><kbd>Super+D</kbd></td><td>Start dictating; again to stop and paste the text</td></tr>
+<tr><td><kbd>Super+W</kbd></td><td>Close window</td></tr>
+<tr><td><kbd>Super+K</kbd> <kbd>Super+J</kbd></td><td>Maximize, minimize window</td></tr>
+<tr><td><kbd>Super+H</kbd> <kbd>Super+L</kbd></td><td>Tile window left, right</td></tr>
+<tr><td><kbd>Super+Shift+K</kbd> <kbd>Super+Shift+J</kbd></td><td>Tile window top, bottom</td></tr>
+<tr><td><kbd>Super+Shift+H</kbd> <kbd>Super+Shift+L</kbd></td><td>Move window to the previous, next screen</td></tr>
+<tr><td><kbd>Super+Alt+H J K L</kbd></td><td>Focus the window in that direction</td></tr>
+<tr><td><kbd>Super+1</kbd> to <kbd>5</kbd></td><td>Go to desktop</td></tr>
+<tr><td><kbd>Super+Shift+1</kbd> to <kbd>5</kbd></td><td>Send window to desktop</td></tr>
+<tr><td><kbd>Super+Ctrl+H</kbd> <kbd>Super+Ctrl+L</kbd></td><td>Previous, next desktop</td></tr>
+<tr><td><kbd>Super+O</kbd></td><td>Overview of windows and desktops</td></tr>
+<tr><td><kbd>Super+Esc</kbd></td><td>Lock the screen</td></tr>
+<tr><td><kbd>Ctrl+H J K L</kbd></td><td>Move between herdr panes and Neovim splits</td></tr>
+</tbody></table>
+<p>They all live in <code>kde/shortcuts.conf</code>. Check your edits for clashes before applying them:</p>
+<div class="code"><pre><code>kde/shortcuts.sh --check</code></pre></div>
+</section>
+
+<section id="terminal">
+<h2>Terminal: Ghostty, fish and herdr</h2>
+<p>Ghostty opens a plain fish shell with vi keys, fzf, zoxide and delta. herdr adds panes and tabs, and keeps programs running after you close the window.</p>
+<figure><button class="shot"><img src="img/herdr.webp" width="1920" height="1200" alt="herdr with Neovim on the left, a git diff at the top right and a shell at the bottom right"></button><figcaption>herdr with Neovim, a diff and a shell. Open it with <code>dev-term</code>.</figcaption></figure>
+<h3>herdr keys, after <kbd>Ctrl+Space</kbd></h3>
+<table class="stack keys"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd>|</kbd> <kbd>-</kbd></td><td>Split right, below</td></tr>
+<tr><td><kbd>r</kbd></td><td>Resize with H, J, K and L</td></tr>
+<tr><td><kbd>c</kbd>, <kbd>1</kbd> to <kbd>9</kbd></td><td>Open a tab, switch tab</td></tr>
+<tr><td><kbd>[</kbd></td><td>Copy mode</td></tr>
+<tr><td><kbd>q</kbd></td><td>Detach</td></tr>
+<tr><td><kbd>?</kbd></td><td>List every key</td></tr>
+</tbody></table>
+</section>
+
+<section id="neovim">
+<h2>Neovim in one file</h2>
+<p>Everything is in a single <code>init.lua</code>. Neovim's own <code>vim.pack</code> installs the plugins on first start, at the versions pinned in the repo. Ruby, Go, JavaScript, TypeScript and React get language servers.</p>
+<div class="two">
+<figure><button class="shot"><img src="img/nvim.webp" width="1920" height="1200" alt="Neovim with a file tree on the left and its Lua config on the right"></button><figcaption><kbd>Space e</kbd> toggles the file tree.</figcaption></figure>
+<figure><button class="shot"><img src="img/search.webp" width="1920" height="1200" alt="Searching every file for the word shortcut, with a preview of the match"></button><figcaption><kbd>Space /</kbd> searches in every file.</figcaption></figure>
+</div>
+<h3>Keys</h3>
+<table class="stack keys"><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody>
+<tr><td><kbd>Space Space</kbd></td><td>Find files</td></tr>
+<tr><td><kbd>Space w</kbd> <kbd>Space q</kbd></td><td>Save, quit</td></tr>
+<tr><td><kbd>Space |</kbd> <kbd>Space -</kbd></td><td>Split right, below</td></tr>
+<tr><td><kbd>gd</kbd> <kbd>gr</kbd></td><td>Go to definition, references</td></tr>
+<tr><td><kbd>K</kbd></td><td>Documentation</td></tr>
+<tr><td><kbd>Space r</kbd> <kbd>Space a</kbd></td><td>Rename, code action</td></tr>
+<tr><td><kbd>]d</kbd> <kbd>[d</kbd></td><td>Next, previous problem</td></tr>
+</tbody></table>
+</section>
+
+<section id="git">
+<h2>Git, with readable diffs</h2>
+<p>delta colours diffs in the terminal, and lazygit covers staging, branches and history. Your name and email stay in <code>~/.gitconfig</code>, outside the repo.</p>
+<figure><button class="shot"><img src="img/lazygit.webp" width="1920" height="1200" alt="lazygit showing two changed files and their diff"></button><figcaption>lazygit with two changed files.</figcaption></figure>
+</section>
+
+<section id="browsers">
+<h2>Browsers without the extras</h2>
+<p>Firefox runs on a policy file: no accounts, Sync or telemetry, with uBlock Origin and Bitwarden installed. Ladybird gets the same extensions, DuckDuckGo, and its built-in ad and tracker blocking.</p>
+<p>Ladybird is still young, and signing in to Bitwarden there is untested. Keep Firefox for anything important.</p>
+</section>
+
+<section id="dictation">
+<h2>Dictation that stays on the computer</h2>
+<p><a href="https://github.com/anomalyco/hex">Hex</a> turns speech into text on the machine itself. Press <kbd>Super+D</kbd>, talk, then press it again to paste.</p>
+<p>Plasma asks for permission twice: for Hex's own shortcuts, and at the first paste. Do not assign <kbd>Super+D</kbd> in the first dialog, because the <code>kde</code> step sets it.</p>
+</section>
+
+<section id="network">
+<h2>Only your own devices get in</h2>
+<p>The firewall accepts connections from your Tailscale network and nothing else. What the computer connects to is not limited. Finding printers, casting devices and <code>.local</code> names on the local network is off.</p>
+</section>
+
+<section id="backups">
+<h2>Encrypted backups, every day</h2>
+<p>restic backs up your home folder to a drive, another machine or cloud storage. The location and password stay in <code>~/.config/restic</code>. Keep a copy of the password elsewhere: without it, the backups are useless.</p>
+<div class="code"><pre><code>quietkeys-backup                                      # back up now
+quietkeys-backup snapshots                            # list backups
+quietkeys-backup restore latest --target /tmp/restore # try a restore</code></pre></div>
+<p>Container volumes are not included, so dump databases first.</p>
+</section>
+
+<section id="tested">
+<h2>What has been tested</h2>
+<table class="stack"><thead><tr><th>Where</th><th>What</th></tr></thead><tbody>
+<tr><td>Framework Laptop 13 Pro</td><td>Daily use, with an Intel Core Ultra Series 3, CachyOS and Plasma 6.8</td></tr>
+<tr><td>Clean CachyOS container</td><td>Every package and Flatpak is available, <code>dotfiles</code> keeps the files it replaces, and fish, git and Neovim start</td></tr>
+<tr><td>Blank Plasma profile</td><td>The <code>dotfiles</code>, <code>look</code> and <code>kde</code> steps. The screenshots here come from it</td></tr>
+</tbody></table>
+<p>Not tested: a full run on a fresh install, other hardware, and AMD or NVIDIA graphics. Run the container test yourself:</p>
+<div class="code"><pre><code>podman run --rm -v "$PWD:/repo:ro" docker.io/cachyos/cachyos bash /repo/tests/clean-system.sh</code></pre></div>
+</section>
+
+<section id="undo">
+<h2>Going back</h2>
+<p>There is no undo for everything. Replaced files are kept in <code>~/.local/state/quietkeys/backup/</code>. The original Plasma settings are in <code>~/.local/state/quietkeys/kde-original/</code>: copy those to <code>~/.config</code> and log in again.</p>
+<div class="code"><pre><code>sudo pacman -S konsole   # bring back a package
+stow --dir="$PWD/dotfiles" --target="$HOME" --no-folding -D fish   # unlink one config</code></pre></div>
+<p>Free to use and change under the MIT license. The wallpaper in the screenshots is CachyOS's own.</p>
+</section>
+</main>
+<dialog aria-label="Larger screenshot"><img alt=""></dialog>
+<script>
+{
+const all = s => [...document.querySelectorAll(s)];
+
+const dialog = document.querySelector("dialog"), large = dialog.querySelector("img");
+for (const shot of all(".shot")) shot.onclick = () => {
+  const img = shot.querySelector("img");
+  large.src = img.src; large.alt = img.alt; dialog.showModal();
+};
+dialog.onclick = () => dialog.close();
+
+for (const box of all(".code")) {
+  const button = document.createElement("button");
+  button.textContent = "Copy";
+  button.onclick = async () => {
+    try { await navigator.clipboard.writeText(box.querySelector("code").textContent); button.textContent = "Copied"; }
+    catch { button.textContent = "Failed"; }
+    setTimeout(() => button.textContent = "Copy", 1500);
+  };
+  box.append(button);
+}
+
+const rows = all("#keys tbody tr"), none = document.getElementById("key-none");
+document.getElementById("key-filter").oninput = e => {
+  const words = e.target.value.toLowerCase().split(/\s+/);
+  for (const row of rows) row.hidden = !words.every(w => row.textContent.toLowerCase().includes(w));
+  none.hidden = rows.some(row => !row.hidden);
+};
+
+const links = all("nav a"), sections = all("section");
+const mark = () => {
+  const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+  const now = end ? sections.at(-1) : sections.findLast(s => s.getBoundingClientRect().top < innerHeight / 3) || sections[0];
+  for (const a of links) {
+    const on = a.hash === "#" + now.id;
+    if (on && !a.hasAttribute("aria-current")) {
+      a.setAttribute("aria-current", "true");
+      const nav = a.parentElement;
+      nav.scrollLeft = a.offsetLeft - nav.offsetLeft - 40;
+    } else if (!on) a.removeAttribute("aria-current");
+  }
+};
+addEventListener("scroll", mark, { passive: true });
+mark();
+}
+</script>
+</body>
+</html>

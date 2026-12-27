@@ -1,0 +1,6 @@
+# `ghostty +show-config --default --docs` explains every option.
+font-family = OpenMono Nerd
+font-size = 10
+window-decoration = server
+# Dictation pastes several lines at once.
+clipboard-paste-protection = false

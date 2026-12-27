@@ -1,0 +1,78 @@
+{
+  "policies": {
+    "ExtensionSettings": {
+      "uBlock0@raymondhill.net": {
+        "installation_mode": "normal_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi",
+        "default_area": "navbar",
+        "private_browsing": true
+      },
+      "{446900e4-71c2-419f-a6a7-df9c091e268b}": {
+        "installation_mode": "normal_installed",
+        "install_url": "https://addons.mozilla.org/firefox/downloads/latest/bitwarden-password-manager/latest.xpi",
+        "default_area": "navbar"
+      }
+    },
+
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "DisableRemoteImprovements": true,
+    "DisableFeedbackCommands": true,
+    "DisableFirefoxAccounts": true,
+
+    "EnableTrackingProtection": { "Category": "strict" },
+    "HttpsOnlyMode": "enabled",
+    "PasswordManagerEnabled": false,
+    "AutofillAddressEnabled": false,
+    "AutofillCreditCardEnabled": false,
+    "Permissions": {
+      "Notifications": { "BlockNewRequests": true }
+    },
+
+    "SearchEngines": { "Default": "DuckDuckGo" },
+    "SearchSuggestEnabled": false,
+    "FirefoxSuggest": {
+      "WebSuggestions": false,
+      "SponsoredSuggestions": false,
+      "OnlineEnabled": false
+    },
+    "VisualSearchEnabled": false,
+
+    "AIControls": {
+      "Default": { "Value": "blocked" },
+      "Translations": { "Value": "available" }
+    },
+    "IPProtectionAvailable": false,
+
+    "FirefoxHome": {
+      "Search": true,
+      "Weather": false,
+      "TopSites": false,
+      "SponsoredTopSites": false,
+      "Highlights": false,
+      "Stories": false,
+      "SponsoredStories": false,
+      "Widgets": { "Enabled": false }
+    },
+    "NoDefaultBookmarks": true,
+    "DisplayBookmarksToolbar": "never",
+    "DontCheckDefaultBrowser": true,
+    "OverrideFirstRunPage": "",
+    "OverridePostUpdatePage": "",
+    "UserMessaging": {
+      "ExtensionRecommendations": false,
+      "FeatureRecommendations": false,
+      "UrlbarInterventions": false,
+      "SkipOnboarding": true,
+      "MoreFromMozilla": false,
+      "FirefoxLabs": false
+    },
+
+    "Preferences": {
+      "privacy.globalprivacycontrol.enabled": { "Value": true, "Status": "default" },
+      "network.http.referer.XOriginTrimmingPolicy": { "Value": 2, "Status": "default" },
+      "pdfjs.enableScripting": { "Value": false, "Status": "default" },
+      "extensions.htmlaboutaddons.recommendations.enabled": { "Value": false, "Status": "default" }
+    }
+  }
+}

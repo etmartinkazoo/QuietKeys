@@ -1,0 +1,4 @@
+# name url sha256
+# Installed once; after that they update themselves. The checksum is of the first
+# version, to refuse a tampered download.
+grok-bot https://downloads.cursor.com/grokbot/stable/09441e5c0e28313d0bb280cd4c7a2658e9d1916b/linux/x64/Grok_Bot_1.15.1.AppImage 7f5a458a3a35dfeef82afa0c7a0dce3fa525c7db4532a7ec7722ca4b15e3c0a0

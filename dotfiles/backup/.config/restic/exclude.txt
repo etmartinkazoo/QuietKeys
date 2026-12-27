@@ -1,0 +1,12 @@
+# Left out of backups: caches, and what setup.sh or a project can install again.
+$HOME/.cache
+$HOME/.npm
+$HOME/go/pkg
+$HOME/.local/share/Trash
+$HOME/.local/share/claude
+$HOME/.local/share/hex
+$HOME/.local/share/mise
+$HOME/.var/app/*/cache
+node_modules
+# Container images and volumes. Back up databases with a dump, such as pg_dump.
+$HOME/.local/share/containers

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Toggle Dictation
+Comment=Start dictating with Hex, or stop and paste the text
+Exec=sh -c "exec ~/.local/bin/hex dictation toggle"
+Icon=audio-input-microphone
+StartupNotify=false
+NoDisplay=true
