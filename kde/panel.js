@@ -4,8 +4,7 @@ var pinned = [
     "com.mitchellh.ghostty",
     "grok-bot",
     "org.mozilla.Thunderbird",
-    "org.ladybird.Ladybird",
-    "firefox"
+    "org.ladybird.Ladybird"
 ];
 
 panels().forEach(function (panel) {
