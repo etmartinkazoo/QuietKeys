@@ -23,10 +23,12 @@ nav a{display:block;color:#d3c8ef;text-decoration:none;padding:7px 12px;border-r
 nav a:hover{background:#3b2c67;color:#fff}
 nav a[aria-current]{background:var(--hot);color:#1f1438;font-weight:600}
 nav b{display:block;font-size:14px;font-weight:500;color:#a695d3;padding:18px 12px 4px}
+.repo{position:absolute;top:14px;right:14px;z-index:3;display:grid;place-items:center;width:44px;height:44px;border-radius:9px;background:#2a1e4dcc;color:#fff}
+.repo:hover{background:#3b2c67}
 section{padding:clamp(32px,4vw,60px) clamp(16px,5vw,72px);border-top:1px solid var(--line)}
 section>*{max-width:1080px}
 .hero{border:0;color:#fff;background:#3a2a6b url(img/wallpaper.webp) 60% 100%/cover;padding-bottom:0;overflow:hidden}
-.hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0 0 14px;max-width:17em;text-wrap:balance}
+.hero h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;margin:0 0 14px;max-width:17em;text-wrap:balance;padding-right:28px}
 .hero p{font-size:18px;max-width:54em;margin:0 0 30px}
 .hero h1,.hero p{text-shadow:0 1px 14px #22164499}
 .hero button{margin-bottom:-6%}
@@ -58,7 +60,8 @@ dialog{border:0;padding:0;background:none;max-width:96vw;max-height:96vh}
 dialog::backdrop{background:#120a24ee}
 dialog img{max-width:96vw;max-height:96vh;cursor:zoom-out;border-radius:8px}
 @media(max-width:860px){body{display:block}html{scroll-padding-top:76px}
-aside{height:auto;z-index:2;display:flex;align-items:center;padding:8px 16px;gap:8px}aside>a{padding:0 8px 0 0;font-size:20px}
+aside{height:auto;z-index:2;display:flex;align-items:center;padding:8px 60px 8px 16px;gap:8px}aside>a{padding:0 8px 0 0;font-size:20px}
+.repo{position:fixed;top:8px;right:8px;background:none}
 nav{display:flex;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:10px 12px}nav b{display:none}
 .two{grid-template-columns:minmax(0,1fr);gap:0}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td,.stack td:first-child{display:block;border:0;padding:2px 0;width:auto;white-space:normal}}
@@ -76,6 +79,7 @@ nav{display:flex;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:10
 <a href="#network">Network</a><a href="#backups">Backups</a><a href="#tested">Tested</a><a href="#undo">Undo</a>
 </nav>
 </aside>
+<a class="repo" href="https://github.com/etmartinkazoo/QuietKeys" aria-label="QuietKeys on GitHub" title="QuietKeys on GitHub"><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
 <main>
 
 <section class="hero" id="overview">
@@ -121,11 +125,11 @@ nav{display:flex;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:10
 <tr><td><code>ladybird</code></td><td>The same for Ladybird, as far as it goes</td><td><code>ladybird/settings.json</code></td></tr>
 <tr><td><code>debloat</code></td><td>Removes unwanted packages</td><td><code>packages/pacman-remove.txt</code></td></tr>
 <tr><td><code>network</code></td><td>Tailscale, and a firewall that lets nothing else in</td><td><code>steps/25-network.sh</code></td></tr>
+<tr><td><code>apparmor</code></td><td>Turns on AppArmor with its standard profiles, after a restart</td><td><code>steps/30-apparmor.sh</code></td></tr>
 <tr><td><code>dotfiles</code></td><td>Links the config files into your home folder with stow</td><td><code>dotfiles/</code></td></tr>
 <tr><td><code>git</code></td><td>Sets your git name and email, and logs in to GitHub</td><td><code>dotfiles/git/</code></td></tr>
 <tr><td><code>dev</code></td><td>Node, Go and Ruby through mise, language servers, <code>cf</code>, Claude Code and herdr</td><td><code>dotfiles/mise/</code></td></tr>
 <tr><td><code>cloudflare</code></td><td>Ties each Cloudflare account to its project folder</td><td><code>~/.config/quietkeys/</code></td></tr>
-<tr><td><code>apparmor</code></td><td>Turns on AppArmor with its standard profiles, after a restart</td><td><code>steps/30-apparmor.sh</code></td></tr>
 <tr><td><code>dictation</code></td><td>Installs Hex and its speech model</td><td><code>steps/44-dictation.sh</code></td></tr>
 <tr><td><code>look</code></td><td>OpenMono Nerd font and Papirus icons</td><td><code>steps/45-look.sh</code></td></tr>
 <tr><td><code>kde</code></td><td>Desktops, taskbar, windows and shortcuts</td><td><code>kde/</code></td></tr>
