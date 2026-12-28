@@ -24,7 +24,7 @@ surprise you:
 
 | Step | Watch out for |
 |---|---|
-| `debloat` | Removes 32-bit graphics (Steam, Wine), kernel headers (NVIDIA and other DKMS drivers), `iwd`, tools for other filesystems, and the Chinese, Japanese and Korean fonts |
+| `debloat` | Removes 32-bit graphics (Steam, Wine), kernel headers (NVIDIA and other DKMS drivers), `iwd`, tools for LVM, XFS and other filesystems, and the Chinese, Japanese and Korean fonts |
 | `network` | Replaces your firewall rules, blocks incoming connections (such as SSH) except over Tailscale, and stops finding printers on the local network |
 | `kde` | Swaps Ctrl and Caps Lock, and replaces many of Plasma's shortcuts |
 | `git` | Makes GitHub logins go through `gh` |
@@ -71,6 +71,7 @@ Run as your own user, from a Plasma session:
 | `ladybird` | The same for Ladybird, as far as it goes: uBlock Origin and Bitwarden (loaded by its launcher), DuckDuckGo, ad and tracker blocking, no notifications or crash reports | `ladybird/settings.json`, `firefox/policies.json` |
 | `debloat` | Removes unwanted packages, and zsh's leftovers in `$HOME` | `packages/pacman-remove.txt` |
 | `network` | Tailscale, and a firewall that lets nothing else in | `steps/25-network.sh` |
+| `apparmor` | Turns on AppArmor with its standard profiles, after a restart | `steps/30-apparmor.sh` |
 | `dotfiles` | Links `dotfiles/*` into `$HOME` | `dotfiles/` |
 | `git` | Asks for your git name and email, and logs in to GitHub, where missing | `dotfiles/git/.config/git/config` |
 | `dev` | Installs mise with the latest Node, Go and Ruby, language servers, `cf`, Claude Code and herdr | `dotfiles/mise/.config/mise/config.toml` |

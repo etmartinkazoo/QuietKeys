@@ -39,6 +39,7 @@ aardvark-dns          # lets containers find each other by name
 # Admin
 tailscale             # set up by steps/25-network.sh
 ufw                   # same
+apparmor              # turned on by steps/30-apparmor.sh
 restic                # for steps/55-backup.sh
 lsof                  # what has a file or port open
 strace

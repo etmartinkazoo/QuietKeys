@@ -38,6 +38,8 @@ rules="$(grep -hs '^### tuple' /etc/ufw/user.rules /etc/ufw/user6.rules | grep -
 [[ -z "$rules" ]] || out+="${out:+$'\n'}open outside Tailscale: run ./setup.sh network"
 check "firewall" "$out"
 
+expect "AppArmor" "off: run ./setup.sh apparmor, then restart" grep -qw apparmor /sys/kernel/security/lsm
+
 expect "Tailscale" "not connected: run ./setup.sh network" tailscale status
 expect "GitHub" "not logged in: run ./setup.sh git" gh auth status --active --hostname github.com
 

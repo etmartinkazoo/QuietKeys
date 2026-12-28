@@ -13,6 +13,8 @@ alacritty
 micro
 cachyos-micro-settings
 vim
+nano
+nano-syntax-highlighting
 # Replaced by fish. Takes zsh and its plugins along.
 cachyos-zsh-config
 # Themes and fonts this setup does not use
@@ -34,13 +36,17 @@ linux-cachyos-lts-headers
 # Networking this setup does not use. Keep networkmanager-openvpn for OpenVPN
 # files, and nfs-utils for a NAS over NFS.
 iwd                   # NetworkManager uses wpa_supplicant
+netctl                # NetworkManager
 usb_modeswitch        # USB mobile modems
 xl2tpd
 networkmanager-openvpn
 dnsmasq
 nfs-utils
 nss-mdns              # .local names; see steps/25-network.sh
-# Tools for other filesystems, RAID and dual boot
+# Tools for other filesystems, RAID and dual boot. Keep lvm2 or xfsprogs if your
+# disk uses LVM or XFS. mdadm has to stay: udisks2 needs it.
+lvm2
+xfsprogs
 jfsutils
 nilfs-utils
 f2fs-tools
@@ -59,6 +65,9 @@ awesome-terminal-fonts
 # Python tools nothing here uses. Python itself stays: Flatpak and ufw need it.
 python-pip
 python-dbus
+# Hardware tools nothing here uses
+hwinfo
+sysfsutils
 # Old hardware and command-line mail
 bluez-hid2hci
 lsscsi

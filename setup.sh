@@ -6,7 +6,7 @@
 #   ./setup.sh --list       show the steps
 
 # tpm and doctor only run when named.
-STEPS=(accounts packages flatpaks appimages firefox ladybird debloat network dotfiles git dev cloudflare dictation look kde backup)
+STEPS=(accounts packages flatpaks appimages firefox ladybird debloat network apparmor dotfiles git dev cloudflare dictation look kde backup)
 
 case "${1:-}" in
     -h | --help) sed -n '2,6s/^# \{0,1\}//p' "$0"; exit ;;

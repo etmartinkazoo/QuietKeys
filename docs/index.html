@@ -90,7 +90,7 @@ nav{display:flex;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:10
 <p>This is one person's setup, shared as an example. It is built around one laptop, one set of accounts and one person's habits. Take the parts you like, and run steps one at a time. These can surprise you:</p>
 <table class="stack">
 <thead><tr><th>Step</th><th>Watch out for</th></tr></thead><tbody>
-<tr><td><code>debloat</code></td><td>Removes 32-bit graphics (Steam, Wine), kernel headers (NVIDIA and other DKMS drivers), <code>iwd</code>, tools for other filesystems, and the Chinese, Japanese and Korean fonts</td></tr>
+<tr><td><code>debloat</code></td><td>Removes 32-bit graphics (Steam, Wine), kernel headers (NVIDIA and other DKMS drivers), <code>iwd</code>, tools for LVM, XFS and other filesystems, and the Chinese, Japanese and Korean fonts</td></tr>
 <tr><td><code>network</code></td><td>Replaces your firewall rules, blocks incoming connections (such as SSH) except over Tailscale, and stops finding printers on the local network</td></tr>
 <tr><td><code>kde</code></td><td>Swaps Ctrl and Caps Lock, and replaces many of Plasma's shortcuts</td></tr>
 <tr><td><code>git</code></td><td>Makes GitHub logins go through <code>gh</code></td></tr>
@@ -125,6 +125,7 @@ nav{display:flex;overflow-x:auto;scrollbar-width:none}nav a{flex:none;padding:10
 <tr><td><code>git</code></td><td>Sets your git name and email, and logs in to GitHub</td><td><code>dotfiles/git/</code></td></tr>
 <tr><td><code>dev</code></td><td>Node, Go and Ruby through mise, language servers, <code>cf</code>, Claude Code and herdr</td><td><code>dotfiles/mise/</code></td></tr>
 <tr><td><code>cloudflare</code></td><td>Ties each Cloudflare account to its project folder</td><td><code>~/.config/quietkeys/</code></td></tr>
+<tr><td><code>apparmor</code></td><td>Turns on AppArmor with its standard profiles, after a restart</td><td><code>steps/30-apparmor.sh</code></td></tr>
 <tr><td><code>dictation</code></td><td>Installs Hex and its speech model</td><td><code>steps/44-dictation.sh</code></td></tr>
 <tr><td><code>look</code></td><td>OpenMono Nerd font and Papirus icons</td><td><code>steps/45-look.sh</code></td></tr>
 <tr><td><code>kde</code></td><td>Desktops, taskbar, windows and shortcuts</td><td><code>kde/</code></td></tr>
